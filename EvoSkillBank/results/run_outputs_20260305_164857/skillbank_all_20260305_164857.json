@@ -1,0 +1,474 @@
+[
+    {
+        "skill_id": "mul_001",
+        "task_family": "multi_hop_reasoning",
+        "title": "Decompose Question First",
+        "principle": "Split the main query into explicit sub-questions to identify entities and required attributes before searching.",
+        "when_to_use": {
+            "summary": "Use for multi-hop questions that require intermediate facts before answering.",
+            "positive_cues": [
+                "question involves 2 or more entities",
+                "needs one fact before retrieving the next",
+                "comparison depends on multiple separately retrieved values",
+                "collect both target attributes before comparison",
+                "use stepwise evidence gathering",
+                "use stepwise evidence gathering",
+                "collect both target attributes before comparison"
+            ],
+            "negative_cues": [
+                "single-hop direct fact lookup"
+            ],
+            "required_conditions": [
+                "search is available",
+                "collect intermediate facts before answer",
+                "collect intermediate facts before answer"
+            ],
+            "forbidden_conditions": [],
+            "stage": "planning"
+        },
+        "action_skeleton": [
+            "identify entities",
+            "identify missing attributes or relations",
+            "rewrite into sub-questions",
+            "retrieve intermediate facts separately",
+            "compose final answer"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "decompose",
+                "sub-question",
+                "multi-hop",
+                "intermediate fact"
+            ],
+            "benchmark_tags": [
+                "hotpotqa"
+            ],
+            "env_tags": [
+                "search_agent"
+            ]
+        },
+        "known_failure_modes": [
+            "decomposition misses required attribute"
+        ],
+        "guardrails": [
+            "do not answer before all needed intermediate facts are collected"
+        ],
+        "evidence_stats": {
+            "support_count": 5,
+            "failure_related_count": 1,
+            "validation_win_rate": 0.7,
+            "last_validated_at": "2026-02-26T06:06:12+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 3,
+            "superseded_by": null,
+            "created_from": [
+                "seed_manual"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "mul_003",
+        "task_family": "multi_hop_reasoning",
+        "title": "Collect-Then-Compare",
+        "principle": "Collect both target facts explicitly before making a same or different judgment.",
+        "when_to_use": {
+            "summary": "Use when a comparison requires both values to be gathered first.",
+            "positive_cues": [
+                "same or different comparison",
+                "two entities require parallel fact collection"
+            ],
+            "negative_cues": [
+                "one entity is missing",
+                "attribute type is still ambiguous"
+            ],
+            "required_conditions": [
+                "both values can be retrieved explicitly"
+            ],
+            "forbidden_conditions": [],
+            "stage": "execution"
+        },
+        "action_skeleton": [
+            "identify both entities",
+            "retrieve target attribute for entity A",
+            "retrieve target attribute for entity B",
+            "compare normalized values"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "compare",
+                "collect both",
+                "fact table"
+            ],
+            "benchmark_tags": [
+                "hotpotqa"
+            ],
+            "env_tags": [
+                "search_agent"
+            ]
+        },
+        "known_failure_modes": [
+            "compares before collection",
+            "uses proxy attribute"
+        ],
+        "guardrails": [
+            "never compare before both values are collected"
+        ],
+        "evidence_stats": {
+            "support_count": 4,
+            "failure_related_count": 2,
+            "validation_win_rate": 0.65,
+            "last_validated_at": "2026-02-26T06:06:12+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "seed_manual"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "mul_006",
+        "task_family": "multi_hop_reasoning",
+        "title": "Resolve Nationality vs Birthplace",
+        "principle": "When nationality or citizenship is asked, retrieve that attribute directly instead of using birthplace as a proxy.",
+        "when_to_use": {
+            "summary": "Use when nationality, citizenship, or same-country comparisons are involved.",
+            "positive_cues": [
+                "query asks nationality or citizenship",
+                "country comparison depends on nationality"
+            ],
+            "negative_cues": [
+                "query explicitly asks birthplace"
+            ],
+            "required_conditions": [
+                "search can target the exact attribute"
+            ],
+            "forbidden_conditions": [],
+            "stage": "verification"
+        },
+        "action_skeleton": [
+            "detect target attribute",
+            "search the exact attribute",
+            "reject proxy attributes",
+            "verify before answer"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "nationality",
+                "citizenship",
+                "birthplace"
+            ],
+            "benchmark_tags": [
+                "hotpotqa"
+            ],
+            "env_tags": [
+                "search_agent"
+            ]
+        },
+        "known_failure_modes": [
+            "confuses birthplace with nationality"
+        ],
+        "guardrails": [
+            "never substitute birthplace for nationality unless the source explicitly states equivalence"
+        ],
+        "evidence_stats": {
+            "support_count": 3,
+            "failure_related_count": 1,
+            "validation_win_rate": 0.68,
+            "last_validated_at": "2026-02-26T06:06:12+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "seed_manual"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "alf_001",
+        "task_family": "embodied_planning",
+        "title": "Ground Goal Into Subgoals",
+        "principle": "Break a household instruction into environment-relevant subgoals before acting.",
+        "when_to_use": {
+            "summary": "Use for multi-step household tasks.",
+            "positive_cues": [
+                "multi-step household task",
+                "object not immediately visible"
+            ],
+            "negative_cues": [
+                "single obvious action"
+            ],
+            "required_conditions": [
+                "room navigation available"
+            ],
+            "forbidden_conditions": [],
+            "stage": "planning"
+        },
+        "action_skeleton": [
+            "parse goal",
+            "split into subgoals",
+            "execute subgoals in order"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "subgoals",
+                "room task"
+            ],
+            "benchmark_tags": [
+                "alfworld"
+            ],
+            "env_tags": [
+                "household"
+            ]
+        },
+        "known_failure_modes": [
+            "subgoal order incorrect"
+        ],
+        "guardrails": [
+            "verify each precondition before manipulation"
+        ],
+        "evidence_stats": {
+            "support_count": 2,
+            "failure_related_count": 0,
+            "validation_win_rate": 0.6,
+            "last_validated_at": "2026-02-26T06:06:12+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "seed_manual"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "web_001",
+        "task_family": "shopping_search",
+        "title": "Extract Product Constraints First",
+        "principle": "Parse hard product constraints before browsing and comparing items.",
+        "when_to_use": {
+            "summary": "Use for shopping tasks with multiple constraints.",
+            "positive_cues": [
+                "shopping goal with multiple constraints",
+                "price and feature tradeoff"
+            ],
+            "negative_cues": [
+                "single product already satisfies the request"
+            ],
+            "required_conditions": [
+                "catalog search available"
+            ],
+            "forbidden_conditions": [],
+            "stage": "planning"
+        },
+        "action_skeleton": [
+            "extract constraints",
+            "rank hard vs soft constraints",
+            "search with hard constraints first"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "constraints",
+                "filter"
+            ],
+            "benchmark_tags": [
+                "webshop"
+            ],
+            "env_tags": [
+                "catalog"
+            ]
+        },
+        "known_failure_modes": [
+            "compares before filtering"
+        ],
+        "guardrails": [
+            "apply hard filters before deep comparison"
+        ],
+        "evidence_stats": {
+            "support_count": 2,
+            "failure_related_count": 1,
+            "validation_win_rate": 0.61,
+            "last_validated_at": "2026-02-26T06:06:12+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "seed_manual"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "mul_3a5b83",
+        "task_family": "multi_hop_reasoning",
+        "title": "Separate Attribute Retrieval Before Comparison",
+        "principle": "Decompose comparative queries into separate fact retrievals for each entity's attribute, gather all required evidence independently, and only compare values after complete collection.",
+        "when_to_use": {
+            "summary": "Use when answering questions that require comparing a specific attribute between two or more entities.",
+            "positive_cues": [
+                "Query asks whether two entities share the same attribute (e.g., 'Were X and Y the same nationality?')",
+                "Question involves comparing a specific property or value between separate items",
+                "Answer depends on retrieving separate factual information for each entity before reasoning",
+                "Task requires verifying attribute consistency or equivalence across multiple subjects",
+                "Query shape includes comparison operations (e.g., fact_lookup+comparison, attribute_match)"
+            ],
+            "negative_cues": [
+                "Question asks about a single entity's attributes without comparison to others",
+                "All required factual information is already provided in the query or immediate context",
+                "Comparison involves subjective evaluation rather than factual attribute retrieval",
+                "Task requires mathematical calculation or numerical operation rather than factual lookup",
+                "Question asks about relationship between entities without specifying a concrete attribute to compare"
+            ],
+            "required_conditions": [
+                "Query involves at least two distinct entities or subjects",
+                "A specific attribute or property must be compared between the entities",
+                "The required attribute values are not provided in the query itself",
+                "Answer cannot be determined without retrieving factual information about each entity"
+            ],
+            "forbidden_conditions": [],
+            "stage": "planning"
+        },
+        "action_skeleton": [
+            "Parse the query to identify the entities and specific attribute to compare",
+            "Perform separate fact retrievals for each entity's attribute",
+            "Compare the gathered attribute values only after all evidence is collected",
+            "Formulate the final answer based solely on the comparison result"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "compare",
+                "attribute",
+                "separate retrieval",
+                "multi entity",
+                "fact lookup",
+                "nationality"
+            ],
+            "benchmark_tags": [
+                "hotpotqa"
+            ],
+            "env_tags": [
+                "search_agent"
+            ]
+        },
+        "known_failure_modes": [
+            "jumps to comparison before retrieving both entity attributes",
+            "uses proxy or related attribute instead of the exact queried attribute",
+            "assumes equivalence between attributes without separate verification",
+            "performs single retrieval attempt instead of separate queries per entity"
+        ],
+        "guardrails": [
+            "must perform at least two separate fact retrievals when comparing two entities",
+            "never conclude or compare before both target attribute values are collected",
+            "retrieve the exact attribute specified in the query (e.g., 'nationality' not 'birthplace')",
+            "verify each retrieved fact corresponds to the queried entity and attribute before comparison",
+            "formulate answer only after comparing the separately retrieved factual values"
+        ],
+        "evidence_stats": {
+            "support_count": 5,
+            "failure_related_count": 0,
+            "validation_win_rate": 0.0,
+            "last_validated_at": "2026-03-05T08:51:19.239587+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "success_cluster_0001"
+            ],
+            "updated_from": []
+        }
+    },
+    {
+        "skill_id": "mul_a70faf",
+        "task_family": "multi_hop_reasoning",
+        "title": "Require Attribute Equivalence Before Proxy Use",
+        "principle": "Before using a proxy attribute (e.g., birthplace) in place of a target attribute (e.g., nationality) for comparison, you must explicitly verify the equivalence between the proxy and target attributes for the specific entities and context. Never assume different attributes are equivalent without evidence.",
+        "when_to_use": {
+            "summary": "Use when performing multi-hop comparisons that require attribute matching and you are considering using a proxy attribute (like birthplace) in place of the target attribute (like nationality).",
+            "positive_cues": [
+                "Query involves binary comparison of attributes between two entities",
+                "Target attribute is ambiguous or requires intermediate fact retrieval",
+                "Considering using a related attribute (proxy) because direct attribute retrieval seems difficult or unavailable",
+                "Need to compare two attributes that might have indirect relationships",
+                "Task requires verifying whether two entities share a specific property"
+            ],
+            "negative_cues": [
+                "Both entities' exact target attribute values are already known and directly comparable",
+                "Proxy attribute has no documented relationship to target attribute in the domain",
+                "Query explicitly asks for direct comparison without substitution possibilities",
+                "Available tools can retrieve the exact target attribute directly for both entities"
+            ],
+            "required_conditions": [
+                "The equivalence between proxy attribute and target attribute must be explicitly verified for the specific entities and context",
+                "Both entities must have their proxy attributes collected (if using proxy approach)",
+                "Evidence must confirm that proxy-to-target relationship holds for both entities individually",
+                "Any potential mismatches between proxy and target attributes must be ruled out"
+            ],
+            "forbidden_conditions": [
+                "Proxy attribute is being used without explicit verification of equivalence to target attribute",
+                "Different attribute types are being collected for comparison (e.g., nationality for one entity, birthplace for another)",
+                "Assuming two different attributes imply equivalence without domain evidence"
+            ],
+            "stage": "planning"
+        },
+        "action_skeleton": [
+            "Identify the exact target attribute and any potential proxy attributes in the comparison query",
+            "Verify equivalence between proxy and target attributes explicitly for each entity before substitution",
+            "Collect facts for the same verified attribute across all entities before comparison",
+            "Complete the comparison only after ensuring all attributes are directly comparable and verified"
+        ],
+        "retrieval_features": {
+            "keywords": [
+                "attribute equivalence",
+                "proxy verification",
+                "multi-hop comparison",
+                "birthplace nationality",
+                "consistent attribute collection"
+            ],
+            "benchmark_tags": [],
+            "env_tags": []
+        },
+        "known_failure_modes": [
+            "compares before collecting both values",
+            "uses birthplace as a proxy for nationality without verification",
+            "collects inconsistent attribute types for comparison (e.g., nationality for one entity, birthplace for another)",
+            "assumes proxy attribute alignment implies target attribute alignment without explicit equivalence evidence"
+        ],
+        "guardrails": [
+            "never compare before both target attribute values are collected for all entities",
+            "never substitute a proxy attribute (e.g., birthplace) for a target attribute (e.g., nationality) without explicit verification of equivalence for each specific entity and context",
+            "always collect facts for the same verified attribute across all entities before comparison",
+            "always confirm retrieved facts directly answer the query's exact target attribute, not a proxy or related attribute",
+            "always verify the equivalence relationship between proxy and target attributes holds for both entities individually before substitution"
+        ],
+        "evidence_stats": {
+            "support_count": 5,
+            "failure_related_count": 5,
+            "validation_win_rate": 0.0,
+            "last_validated_at": "2026-03-05T08:51:22.921388+00:00"
+        },
+        "lifecycle": {
+            "status": "active",
+            "version": 1,
+            "superseded_by": null,
+            "created_from": [
+                "failure_cluster_0001"
+            ],
+            "updated_from": []
+        }
+    }
+]

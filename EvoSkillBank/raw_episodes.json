@@ -1,0 +1,500 @@
+[
+  {
+    "episode_id": "ep_mul_series_0001",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "put the apple in the fridge",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: put the apple in the fridge."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the kitchen. You see a countertop, a fridge, and a sink."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to countertop"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take apple from countertop"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "put apple in fridge"
+      }
+    ],
+    "outcome": false,
+    "created_at": "2026-02-28T12:10:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0002",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "cool the can of soda and place it in the fridge",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: cool the can of soda and place it in the fridge."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the living room. Nearby rooms include the kitchen."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to kitchen"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "go to table"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "take can of soda from table"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "put can of soda in fridge"
+      }
+    ],
+    "outcome": false,
+    "created_at": "2026-02-28T12:11:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0003",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "clean the dirty plate in the sink",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: clean the dirty plate in the sink."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the kitchen. You see a dining table, a sinkbasin, and a cabinet."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to dining table"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take dirty plate from dining table"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "put dirty plate in sinkbasin"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "clean dirty plate with sinkbasin"
+      }
+    ],
+    "outcome": false,
+    "created_at": "2026-02-28T12:12:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0004",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "heat the mug of coffee using the microwave",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_001",
+      "mul_003",
+      "mul_006"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: heat the mug of coffee using the microwave."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the kitchen. A mug of coffee is on the counter."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to counter"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take mug of coffee from counter"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to microwave"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "open microwave"
+      },
+      {
+        "step_id": 6,
+        "role": "assistant",
+        "content": "put mug of coffee in microwave"
+      },
+      {
+        "step_id": 7,
+        "role": "assistant",
+        "content": "close microwave"
+      },
+      {
+        "step_id": 8,
+        "role": "assistant",
+        "content": "toggle microwave on"
+      }
+    ],
+    "outcome": true,
+    "created_at": "2026-02-28T12:13:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0005",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "find a spray bottle and put it under the sink",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_001",
+      "mul_006",
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: find a spray bottle and put it under the sink."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the bathroom. The cabinet under the sink can be opened."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to shelf"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take spray bottle from shelf"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to cabinet under sink"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "open cabinet under sink"
+      },
+      {
+        "step_id": 6,
+        "role": "assistant",
+        "content": "put spray bottle in cabinet under sink"
+      }
+    ],
+    "outcome": true,
+    "created_at": "2026-02-28T12:14:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0006",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "pick up the key and place it on the bedside table",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: pick up the key and place it on the bedside table."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the bedroom. A dresser and a bedside table are nearby."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to dresser"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take key from dresser"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "put key on bedside table"
+      }
+    ],
+    "outcome": false,
+    "created_at": "2026-02-28T12:15:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0007",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "put the book on the sofa",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_001",
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: put the book on the sofa."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the living room. A book is on the coffee table."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to coffee table"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take book from coffee table"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to sofa"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "put book on sofa"
+      }
+    ],
+    "outcome": true,
+    "created_at": "2026-02-28T12:16:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0008",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "cool the tomato by putting it in the fridge",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_006"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: cool the tomato by putting it in the fridge."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the kitchen. A tomato is on the counter and the fridge is closed."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to counter"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take tomato from counter"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to fridge"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "put tomato in fridge"
+      }
+    ],
+    "outcome": false,
+    "created_at": "2026-02-28T12:17:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0009",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "take the towel from the rack and place it in the laundry hamper",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_001",
+      "mul_006",
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: take the towel from the rack and place it in the laundry hamper."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the bathroom. A towel rack and a laundry hamper are visible."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to towel rack"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take towel from towel rack"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to laundry hamper"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "open laundry hamper"
+      },
+      {
+        "step_id": 6,
+        "role": "assistant",
+        "content": "put towel in laundry hamper"
+      }
+    ],
+    "outcome": true,
+    "created_at": "2026-02-28T12:18:00Z"
+  },
+  {
+    "episode_id": "ep_mul_series_0010",
+    "benchmark": "alfworld",
+    "task_family": "alfworld",
+    "query": "wash the mug in the sink and leave it there",
+    "environment": {
+      "env_name": "alfworld",
+      "model_name": "deepseek-v3.2"
+    },
+    "retrieved_skills": [
+      "mul_001",
+      "mul_003"
+    ],
+    "trajectory": [
+      {
+        "step_id": 0,
+        "role": "system",
+        "content": "Task: wash the mug in the sink and leave it there."
+      },
+      {
+        "step_id": 1,
+        "role": "user",
+        "content": "You are in the kitchen. A dirty mug is on the table. The sinkbasin is empty."
+      },
+      {
+        "step_id": 2,
+        "role": "assistant",
+        "content": "go to table"
+      },
+      {
+        "step_id": 3,
+        "role": "assistant",
+        "content": "take dirty mug from table"
+      },
+      {
+        "step_id": 4,
+        "role": "assistant",
+        "content": "go to sinkbasin"
+      },
+      {
+        "step_id": 5,
+        "role": "assistant",
+        "content": "put dirty mug in sinkbasin"
+      },
+      {
+        "step_id": 6,
+        "role": "assistant",
+        "content": "clean dirty mug with sinkbasin"
+      }
+    ],
+    "outcome": true,
+    "created_at": "2026-02-28T12:19:00Z"
+  }
+]

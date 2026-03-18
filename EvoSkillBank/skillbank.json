@@ -1,0 +1,314 @@
+[
+  {
+    "skill_id": "mul_001",
+    "task_family": "multi_hop_reasoning",
+    "title": "Decompose Question First",
+    "principle": "Split the main query into explicit sub-questions to identify entities and required attributes before searching.",
+    "when_to_use": {
+      "summary": "Use for multi-hop questions that require intermediate facts before answering.",
+      "positive_cues": [
+        "question involves 2 or more entities",
+        "needs one fact before retrieving the next",
+        "comparison depends on multiple separately retrieved values",
+        "collect both target attributes before comparison",
+        "use stepwise evidence gathering",
+        "use stepwise evidence gathering",
+        "collect both target attributes before comparison"
+      ],
+      "negative_cues": [
+        "single-hop direct fact lookup"
+      ],
+      "required_conditions": [
+        "search is available",
+        "collect intermediate facts before answer",
+        "collect intermediate facts before answer"
+      ],
+      "forbidden_conditions": [],
+      "stage": "planning"
+    },
+    "action_skeleton": [
+      "identify entities",
+      "identify missing attributes or relations",
+      "rewrite into sub-questions",
+      "retrieve intermediate facts separately",
+      "compose final answer"
+    ],
+    "retrieval_features": {
+      "keywords": [
+        "decompose",
+        "sub-question",
+        "multi-hop",
+        "intermediate fact"
+      ],
+      "benchmark_tags": [
+        "hotpotqa"
+      ],
+      "env_tags": [
+        "search_agent"
+      ]
+    },
+    "known_failure_modes": [
+      "decomposition misses required attribute"
+    ],
+    "guardrails": [
+      "do not answer before all needed intermediate facts are collected"
+    ],
+    "evidence_stats": {
+      "support_count": 5,
+      "failure_related_count": 1,
+      "validation_win_rate": 0.7,
+      "last_validated_at": "2026-02-26T06:06:12+00:00"
+    },
+    "lifecycle": {
+      "status": "active",
+      "version": 3,
+      "superseded_by": null,
+      "created_from": [
+        "seed_manual"
+      ],
+      "updated_from": []
+    }
+  },
+  {
+    "skill_id": "mul_003",
+    "task_family": "multi_hop_reasoning",
+    "title": "Collect-Then-Compare",
+    "principle": "Collect both target facts explicitly before making a same or different judgment.",
+    "when_to_use": {
+      "summary": "Use when a comparison requires both values to be gathered first.",
+      "positive_cues": [
+        "same or different comparison",
+        "two entities require parallel fact collection"
+      ],
+      "negative_cues": [
+        "one entity is missing",
+        "attribute type is still ambiguous"
+      ],
+      "required_conditions": [
+        "both values can be retrieved explicitly"
+      ],
+      "forbidden_conditions": [],
+      "stage": "execution"
+    },
+    "action_skeleton": [
+      "identify both entities",
+      "retrieve target attribute for entity A",
+      "retrieve target attribute for entity B",
+      "compare normalized values"
+    ],
+    "retrieval_features": {
+      "keywords": [
+        "compare",
+        "collect both",
+        "fact table"
+      ],
+      "benchmark_tags": [
+        "hotpotqa"
+      ],
+      "env_tags": [
+        "search_agent"
+      ]
+    },
+    "known_failure_modes": [
+      "compares before collection",
+      "uses proxy attribute"
+    ],
+    "guardrails": [
+      "never compare before both values are collected"
+    ],
+    "evidence_stats": {
+      "support_count": 4,
+      "failure_related_count": 2,
+      "validation_win_rate": 0.65,
+      "last_validated_at": "2026-02-26T06:06:12+00:00"
+    },
+    "lifecycle": {
+      "status": "active",
+      "version": 1,
+      "superseded_by": null,
+      "created_from": [
+        "seed_manual"
+      ],
+      "updated_from": []
+    }
+  },
+  {
+    "skill_id": "mul_006",
+    "task_family": "multi_hop_reasoning",
+    "title": "Resolve Nationality vs Birthplace",
+    "principle": "When nationality or citizenship is asked, retrieve that attribute directly instead of using birthplace as a proxy.",
+    "when_to_use": {
+      "summary": "Use when nationality, citizenship, or same-country comparisons are involved.",
+      "positive_cues": [
+        "query asks nationality or citizenship",
+        "country comparison depends on nationality"
+      ],
+      "negative_cues": [
+        "query explicitly asks birthplace"
+      ],
+      "required_conditions": [
+        "search can target the exact attribute"
+      ],
+      "forbidden_conditions": [],
+      "stage": "verification"
+    },
+    "action_skeleton": [
+      "detect target attribute",
+      "search the exact attribute",
+      "reject proxy attributes",
+      "verify before answer"
+    ],
+    "retrieval_features": {
+      "keywords": [
+        "nationality",
+        "citizenship",
+        "birthplace"
+      ],
+      "benchmark_tags": [
+        "hotpotqa"
+      ],
+      "env_tags": [
+        "search_agent"
+      ]
+    },
+    "known_failure_modes": [
+      "confuses birthplace with nationality"
+    ],
+    "guardrails": [
+      "never substitute birthplace for nationality unless the source explicitly states equivalence"
+    ],
+    "evidence_stats": {
+      "support_count": 3,
+      "failure_related_count": 1,
+      "validation_win_rate": 0.68,
+      "last_validated_at": "2026-02-26T06:06:12+00:00"
+    },
+    "lifecycle": {
+      "status": "active",
+      "version": 1,
+      "superseded_by": null,
+      "created_from": [
+        "seed_manual"
+      ],
+      "updated_from": []
+    }
+  },
+  {
+    "skill_id": "alf_001",
+    "task_family": "embodied_planning",
+    "title": "Ground Goal Into Subgoals",
+    "principle": "Break a household instruction into environment-relevant subgoals before acting.",
+    "when_to_use": {
+      "summary": "Use for multi-step household tasks.",
+      "positive_cues": [
+        "multi-step household task",
+        "object not immediately visible"
+      ],
+      "negative_cues": [
+        "single obvious action"
+      ],
+      "required_conditions": [
+        "room navigation available"
+      ],
+      "forbidden_conditions": [],
+      "stage": "planning"
+    },
+    "action_skeleton": [
+      "parse goal",
+      "split into subgoals",
+      "execute subgoals in order"
+    ],
+    "retrieval_features": {
+      "keywords": [
+        "subgoals",
+        "room task"
+      ],
+      "benchmark_tags": [
+        "alfworld"
+      ],
+      "env_tags": [
+        "household"
+      ]
+    },
+    "known_failure_modes": [
+      "subgoal order incorrect"
+    ],
+    "guardrails": [
+      "verify each precondition before manipulation"
+    ],
+    "evidence_stats": {
+      "support_count": 2,
+      "failure_related_count": 0,
+      "validation_win_rate": 0.6,
+      "last_validated_at": "2026-02-26T06:06:12+00:00"
+    },
+    "lifecycle": {
+      "status": "active",
+      "version": 1,
+      "superseded_by": null,
+      "created_from": [
+        "seed_manual"
+      ],
+      "updated_from": []
+    }
+  },
+  {
+    "skill_id": "web_001",
+    "task_family": "shopping_search",
+    "title": "Extract Product Constraints First",
+    "principle": "Parse hard product constraints before browsing and comparing items.",
+    "when_to_use": {
+      "summary": "Use for shopping tasks with multiple constraints.",
+      "positive_cues": [
+        "shopping goal with multiple constraints",
+        "price and feature tradeoff"
+      ],
+      "negative_cues": [
+        "single product already satisfies the request"
+      ],
+      "required_conditions": [
+        "catalog search available"
+      ],
+      "forbidden_conditions": [],
+      "stage": "planning"
+    },
+    "action_skeleton": [
+      "extract constraints",
+      "rank hard vs soft constraints",
+      "search with hard constraints first"
+    ],
+    "retrieval_features": {
+      "keywords": [
+        "constraints",
+        "filter"
+      ],
+      "benchmark_tags": [
+        "webshop"
+      ],
+      "env_tags": [
+        "catalog"
+      ]
+    },
+    "known_failure_modes": [
+      "compares before filtering"
+    ],
+    "guardrails": [
+      "apply hard filters before deep comparison"
+    ],
+    "evidence_stats": {
+      "support_count": 2,
+      "failure_related_count": 1,
+      "validation_win_rate": 0.61,
+      "last_validated_at": "2026-02-26T06:06:12+00:00"
+    },
+    "lifecycle": {
+      "status": "active",
+      "version": 1,
+      "superseded_by": null,
+      "created_from": [
+        "seed_manual"
+      ],
+      "updated_from": []
+    }
+  }
+]

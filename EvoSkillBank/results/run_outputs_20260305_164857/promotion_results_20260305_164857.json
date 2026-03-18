@@ -1,0 +1,222 @@
+[
+    {
+        "batch_index": 1,
+        "batch_size": 2,
+        "result": {
+            "updated_skillbank_size": 7,
+            "promotion_log": [
+                {
+                    "candidate_skill_id": "mul_3a5b83",
+                    "task_family": "multi_hop_reasoning",
+                    "neighbors": [
+                        "mul_006",
+                        "mul_003",
+                        "mul_001"
+                    ],
+                    "tentative_action": "ADD",
+                    "final_action": "ADD",
+                    "target_skill_id": null,
+                    "deprecated_skill_ids": [],
+                    "rationale": "The candidate skill addresses a broader, more systematic approach to comparative attribute retrieval across any entities and attributes, while the neighbor focuses narrowly on the specific distinction between nationality and birthplace. The candidate provides a generalizable pattern for multi-entity comparison with separate evidence gathering, whereas the neighbor handles a specific attribute confusion case. Their principles and action strategies are distinct: candidate emphasizes decomposition and separate retrieval before comparison; neighbor emphasizes exact attribute retrieval over proxies. They are complementary rather than overlapping, with the candidate offering more comprehensive coverage of comparison tasks beyond the nationality/birthplace scenario.",
+                    "score": 0.85,
+                    "regression": {
+                        "passed": true,
+                        "retrieval_after_wins": 3,
+                        "retrieval_before_wins": 0,
+                        "application_after_wins": 6,
+                        "application_before_wins": 0,
+                        "conflict_reduced_count": 6,
+                        "conflict_worse_count": 0,
+                        "details": [
+                            {
+                                "query": "Were Person A and Person B of the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "after",
+                                    "application_better": "after",
+                                    "reason": "The 'after' retrieval adds 'mul_3a5b83' which is highly specific to the exact query pattern (comparing attributes between two entities) and directly mentions 'nationality' in keywords, making the overall set more targeted. For application, 'mul_3a5b83' provides clearer boundaries with more specific positive/negative cues and safer guardrails (e.g., 'must perform at least two separate fact retrievals'), while covering the combined functionality of multiple before skills in a more unified and query-relevant manner."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Do Person C and Person D share the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "Both before and after retrievals contain the same essential skill sets for handling the nationality comparison query: nationality resolution (mul_006), decomposition (mul_001), and comparison (mul_003). The 'after' set includes a new skill 'mul_3a5b83' which is more specialized and directly addresses the exact query pattern ('share the same nationality') with clearer positive cues and more specific guardrails against common failure modes. This makes application fitness better as the primary skills are more precisely targeted, boundaries are clearer with explicit entity/attribute focus, and guardrails are safer with more detailed verification steps."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Are Person E and Person F from the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "after",
+                                    "application_better": "after",
+                                    "reason": "After update: (1) retrieval_correctness better - new skill 'Separate Attribute Retrieval Before Comparison' is highly specific to the exact query type (comparison of attributes between entities) and directly includes 'nationality' in keywords; (2) application_fitness better - primary skills now include a consolidated skill that explicitly combines decomposition and comparison principles with clearer boundaries and more comprehensive guardrails against proxy attribute use and premature comparison."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Did Person G and Person H have the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "Both skill sets are equally comprehensive and relevant for this nationality comparison query, containing multi-hop decomposition, comparison, and nationality-specific skills. However, the 'after' set includes a new skill 'Separate Attribute Retrieval Before Comparison' that directly targets the exact query structure with more specific positive cues (e.g., 'Were X and Y the same nationality?'), clearer boundaries between entities, and enhanced guardrails requiring at least two separate fact retrievals and exact attribute matching, making it more precisely tailored to the application requirements."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Were Person I and Person J citizens of the same country?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "after",
+                                    "application_better": "after",
+                                    "reason": "The 'after' skill set introduces a new skill 'mul_3a5b83' (Separate Attribute Retrieval Before Comparison) that perfectly matches the query's structure: comparing a specific attribute (citizenship/nationality) between two entities. This skill combines the exact requirements of the query - entity comparison, attribute retrieval, and deferred judgment - into a single, comprehensive skill. While 'before' had relevant but separate skills (mul_006 for nationality, mul_001 for decomposition, mul_003 for collection), the new skill provides clearer, more targeted guidance specifically for comparative attribute queries like the benchmark question. The new skill's positive cues explicitly mention queries about 'same nationality' and its action skeleton directly addresses the query's needs."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Did Person K and Person L have the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "Both before and after retrievals include all relevant skills for multi-hop nationality comparison queries (decomposition, attribute retrieval, nationality-specific guidance). The 'after' set adds a new skill (mul_3a5b83) that explicitly combines the decomposition and comparison principles into a single, more comprehensive skill with clearer boundaries, more detailed guardrails against proxy attributes, and specific mention of nationality as a keyword, making the application more focused and safer."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            }
+                        ],
+                        "reason": "query-subset retrieval regression test"
+                    }
+                },
+                {
+                    "candidate_skill_id": "mul_a70faf",
+                    "task_family": "multi_hop_reasoning",
+                    "neighbors": [
+                        "mul_3a5b83",
+                        "mul_006",
+                        "mul_003",
+                        "mul_001"
+                    ],
+                    "tentative_action": "ADD",
+                    "final_action": "ADD",
+                    "target_skill_id": null,
+                    "deprecated_skill_ids": [],
+                    "rationale": "The candidate skill addresses a specific nuance of proxy attribute verification that complements but does not duplicate the existing skill. While both cover multi-hop reasoning with attribute comparisons, the existing skill (mul_3a5b83) focuses on the general pattern of separate retrieval before comparison, whereas the candidate (mul_a70faf) specifically addresses the critical verification step when considering proxy attributes (e.g., birthplace vs. nationality). The candidate provides more detailed guardrails against proxy substitution without verification, adds explicit verification requirements, and covers failure modes not fully addressed in the existing skill. They are complementary: one establishes the baseline pattern (retrieve separately then compare), while the other adds a crucial safety refinement for cases where direct attribute retrieval might be tempted to be bypassed with proxies.",
+                    "score": 0.85,
+                    "regression": {
+                        "passed": true,
+                        "retrieval_after_wins": 2,
+                        "retrieval_before_wins": 1,
+                        "application_after_wins": 6,
+                        "application_before_wins": 0,
+                        "conflict_reduced_count": 6,
+                        "conflict_worse_count": 0,
+                        "details": [
+                            {
+                                "query": "Were Person A and Person B of the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "Both before and after retrievals contain highly relevant skills for nationality comparison between two entities, including 'Separate Attribute Retrieval Before Comparison' (mul_3a5b83) and 'Resolve Nationality vs Birthplace' (mul_006), making retrieval correctness comparable. However, 'after' adds 'Require Attribute Equivalence Before Proxy Use' (mul_a70faf), which specifically addresses the critical failure mode of conflating birthplace with nationality by requiring explicit equivalence verification. This provides clearer guardrails and safer boundaries for handling proxy attributes in nationality comparisons, improving application fitness for the given query."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Do Person C and Person D share the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "after",
+                                    "application_better": "after",
+                                    "reason": "The after set contains one additional skill (mul_a70faf) that directly addresses a critical failure mode for the query: verifying attribute equivalence before using proxies like birthplace for nationality. This makes the retrieved skill set more comprehensive and specifically addresses the core risk in comparing nationality. For application fitness, the primary skills remain the same, but the addition of the attribute equivalence skill provides clearer boundaries and safer guardrails against the common error of substituting birthplace for nationality without verification."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Are Person E and Person F from the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "The skill sets are almost identical, differing only in one skill: the 'before' set includes 'Resolve Nationality vs Birthplace' (mul_006), and the 'after' set includes 'Require Attribute Equivalence Before Proxy Use' (mul_a70faf) instead. Both are relevant to the nationality comparison query. For retrieval correctness, both sets are equally reasonable. For application fitness, the 'after' skill provides more rigorous guardrails against proxy misuse (explicit equivalence verification) and clearer boundaries, making it safer and more suitable for the query's nuance."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Did Person G and Person H have the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "tie",
+                                    "application_better": "after",
+                                    "reason": "Both before and after retrievals contain highly relevant skills for the nationality comparison query, with the same core skills present. The key improvement in 'after' is the addition of 'mul_a70faf' (Require Attribute Equivalence Before Proxy Use), which provides crucial guardrails against conflating birthplace with nationality - a common failure mode for this query type. This skill specifically addresses the danger of using birthplace as a proxy for nationality without verification, making the application boundaries clearer and safety guardrails stronger while maintaining the same retrieval completeness."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Were Person I and Person J citizens of the same country?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "after",
+                                    "application_better": "after",
+                                    "reason": "The after set adds 'mul_a70faf' (Require Attribute Equivalence Before Proxy Use), which specifically addresses the critical failure mode of using birthplace as a proxy for nationality without verification—a direct risk for this citizenship query. This addition makes the skill set more complete and directly relevant to the query's potential pitfalls. Both before and after contain the core decomposition/comparison skills, but after includes an additional safeguard skill that improves boundaries and guardrails against a common error."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            },
+                            {
+                                "query": "Did Person K and Person L have the same nationality?",
+                                "correctness_fitness": {
+                                    "retrieval_better": "before",
+                                    "application_better": "after",
+                                    "reason": "For retrieval correctness, the 'before' set is more reasonable as it contains exactly four skills that directly address the query's comparison structure, nationality focus, and decomposition needs without redundancy. The 'after' set has five skills with significant overlap between mul_3a5b83 and mul_a70faf, creating redundancy. For application fitness, 'after' is better because the new skill mul_a70faf specifically addresses the critical failure mode of using birthplace as a proxy for nationality without verification, adding stronger guardrails and clearer boundaries for this exact query type, though at the cost of retrieval efficiency."
+                                },
+                                "conflict_metric": {
+                                    "before_conflicts": 0,
+                                    "after_conflicts": 0,
+                                    "reduced": true
+                                }
+                            }
+                        ],
+                        "reason": "query-subset retrieval regression test"
+                    }
+                }
+            ]
+        }
+    }
+]

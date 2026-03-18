@@ -1,0 +1,37 @@
+[
+  {
+    "skill_id": "mul_001",
+    "task_family": "multi_hop_reasoning",
+    "status": "active"
+  },
+  {
+    "skill_id": "mul_003",
+    "task_family": "multi_hop_reasoning",
+    "status": "active"
+  },
+  {
+    "skill_id": "mul_006",
+    "task_family": "multi_hop_reasoning",
+    "status": "active"
+  },
+  {
+    "skill_id": "alf_001",
+    "task_family": "embodied_planning",
+    "status": "active"
+  },
+  {
+    "skill_id": "web_001",
+    "task_family": "shopping_search",
+    "status": "active"
+  },
+  {
+    "skill_id": "mul_3a5b83",
+    "task_family": "multi_hop_reasoning",
+    "status": "active"
+  },
+  {
+    "skill_id": "mul_a70faf",
+    "task_family": "multi_hop_reasoning",
+    "status": "active"
+  }
+]

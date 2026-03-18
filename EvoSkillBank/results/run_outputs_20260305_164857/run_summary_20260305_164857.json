@@ -1,0 +1,21 @@
+{
+    "run_ts": "20260305_164857",
+    "out_dir": "results/run_outputs_20260305_164857",
+    "episodes": 10,
+    "distilled_experiences": 10,
+    "mature_clusters": 2,
+    "generated_skills": 2,
+    "promotion_batches": 1,
+    "final_active_skills": 7,
+    "final_deprecated_skills": 0,
+    "files": {
+        "distilled_experiences": "results/run_outputs_20260305_164857/distilled_experiences_20260305_164857.json",
+        "clusters": "results/run_outputs_20260305_164857/clusters_20260305_164857.json",
+        "generated_skills": "results/run_outputs_20260305_164857/generated_skills_20260305_164857.json",
+        "promotion_results": "results/run_outputs_20260305_164857/promotion_results_20260305_164857.json",
+        "skillbank_active": "results/run_outputs_20260305_164857/skillbank_active_20260305_164857.json",
+        "skillbank_deprecated": "results/run_outputs_20260305_164857/skillbank_deprecated_20260305_164857.json",
+        "skillbank_all": "results/run_outputs_20260305_164857/skillbank_all_20260305_164857.json",
+        "sqlite_db": "results/run_outputs_20260305_164857/skillbank_20260305_164857.db"
+    }
+}

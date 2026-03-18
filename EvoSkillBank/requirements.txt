@@ -1,0 +1,4 @@
+numpy
+openai>=1.0.0
+sentence-transformers
+faiss-cpu

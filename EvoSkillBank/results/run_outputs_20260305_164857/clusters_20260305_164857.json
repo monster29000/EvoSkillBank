@@ -1,0 +1,1120 @@
+{
+    "success_clusters": [
+        {
+            "cluster_id": "success_cluster_0001",
+            "type": "success",
+            "items": [
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "fact_lookup",
+                            "comparison"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent retrieved each person's nationality directly before making a comparison",
+                        "the final answer was based on comparing two separately fetched facts",
+                        "the judge noted that the agent retrieved the exact attribute before comparison"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing an attribute between two separate entities",
+                        "use when answering depends on first fetching a specific fact for each entity",
+                        "use when the question asks if two things share the same property or value"
+                    ],
+                    "key_steps": [
+                        "Parse the query to identify the entities to compare and the attribute for comparison",
+                        "Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches",
+                        "Compare the retrieved factual values only after both facts are obtained",
+                        "Formulate the final answer based solely on the comparison result"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "explicit_attribute_retrieval"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent first identified that the target attribute was 'citizenship' before searching",
+                        "the agent searched separately for each person's citizenship attribute",
+                        "the final answer was based on comparing the two separately retrieved values",
+                        "the judge noted the approach used 'exact attribute retrieval and compared final values'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes between two entities",
+                        "use when you need to verify whether two entities share the same property value",
+                        "use when the query involves checking equivalence of a specific attribute across multiple subjects",
+                        "use when you must retrieve the same type of information for different entities before comparison"
+                    ],
+                    "key_steps": [
+                        "Identify the target attribute for comparison from the query",
+                        "Perform separate fact retrievals for each entity concerning that attribute",
+                        "Compare the retrieved values to determine the answer",
+                        "Provide a final answer only after completing the evidence collection"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_entity",
+                            "attribute_match"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent collected both nationalities before making any conclusion",
+                        "the agent performed two separate searches to gather individual facts",
+                        "the final answer was based on comparing two separately retrieved values",
+                        "the success notes explicitly mention 'collected both values before comparison'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two separate entities",
+                        "use when answering requires gathering multiple distinct facts before reasoning",
+                        "use when the query asks about relationship or similarity between two items",
+                        "use when the question format is 'Are X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "decompose the comparative question into separate factual sub-queries",
+                        "retrieve the required facts for each entity independently",
+                        "synthesize the separate facts to form a conclusive answer"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "single_attribute"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent broke the comparison into separate nationality queries for each person",
+                        "both searches returned the needed factual attributes before answering",
+                        "the final answer directly compared the two retrieved nationality values",
+                        "the trajectory shows explicit evidence gathering before conclusion"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task asks whether two entities share the same attribute",
+                        "use when the query requires comparing a specific property between two items",
+                        "use when the answer depends on retrieving separate facts for each entity",
+                        "use when the question is structured as 'Were X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "Decompose a comparative query into separate attribute inquiries for each entity",
+                        "Retrieve relevant facts for each entity independently using targeted searches",
+                        "Compare the gathered attributes after completing all necessary fact retrievals",
+                        "Formulate the final answer based solely on the comparison of retrieved evidence"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "single_attribute_verification"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the agent searched for each person's nationality separately before comparing",
+                        "the agent verified that both retrieved values referred to nationality rather than birthplace",
+                        "the final answer directly compared the two separately retrieved nationality values",
+                        "the trajectory shows explicit collection of both needed facts before answering"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two distinct entities",
+                        "use when answering requires first retrieving separate facts about different subjects",
+                        "use when verifying attribute consistency is needed before final comparison",
+                        "use when the question asks about similarity or difference between two items"
+                    ],
+                    "key_steps": [
+                        "Clarify the target attribute needed for comparison",
+                        "Separately retrieve the required attribute for each entity",
+                        "Verify the retrieved information matches the requested attribute",
+                        "Compare the gathered values to form the final answer"
+                    ]
+                }
+            ],
+            "texts": [
+                "type: success\nquery_shape: fact_lookup, comparison\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing an attribute between two separate entities\n- use when answering depends on first fetching a specific fact for each entity\n- use when the question asks if two things share the same property or value\nkey_steps:\n- Parse the query to identify the entities to compare and the attribute for comparison\n- Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches\n- Compare the retrieved factual values only after both facts are obtained\n- Formulate the final answer based solely on the comparison result\nsupporting_observations:\n- the agent retrieved each person's nationality directly before making a comparison\n- the final answer was based on comparing two separately fetched facts\n- the judge noted that the agent retrieved the exact attribute before comparison",
+                "type: success\nquery_shape: comparison, explicit_attribute_retrieval\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes between two entities\n- use when you need to verify whether two entities share the same property value\n- use when the query involves checking equivalence of a specific attribute across multiple subjects\n- use when you must retrieve the same type of information for different entities before comparison\nkey_steps:\n- Identify the target attribute for comparison from the query\n- Perform separate fact retrievals for each entity concerning that attribute\n- Compare the retrieved values to determine the answer\n- Provide a final answer only after completing the evidence collection\nsupporting_observations:\n- the agent first identified that the target attribute was 'citizenship' before searching\n- the agent searched separately for each person's citizenship attribute\n- the final answer was based on comparing the two separately retrieved values\n- the judge noted the approach used 'exact attribute retrieval and compared final values'",
+                "type: success\nquery_shape: comparison, multi_entity, attribute_match\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two separate entities\n- use when answering requires gathering multiple distinct facts before reasoning\n- use when the query asks about relationship or similarity between two items\n- use when the question format is 'Are X and Y the same Z?'\nkey_steps:\n- decompose the comparative question into separate factual sub-queries\n- retrieve the required facts for each entity independently\n- synthesize the separate facts to form a conclusive answer\nsupporting_observations:\n- the agent collected both nationalities before making any conclusion\n- the agent performed two separate searches to gather individual facts\n- the final answer was based on comparing two separately retrieved values\n- the success notes explicitly mention 'collected both values before comparison'",
+                "type: success\nquery_shape: comparison, single_attribute\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task asks whether two entities share the same attribute\n- use when the query requires comparing a specific property between two items\n- use when the answer depends on retrieving separate facts for each entity\n- use when the question is structured as 'Were X and Y the same Z?'\nkey_steps:\n- Decompose a comparative query into separate attribute inquiries for each entity\n- Retrieve relevant facts for each entity independently using targeted searches\n- Compare the gathered attributes after completing all necessary fact retrievals\n- Formulate the final answer based solely on the comparison of retrieved evidence\nsupporting_observations:\n- the agent broke the comparison into separate nationality queries for each person\n- both searches returned the needed factual attributes before answering\n- the final answer directly compared the two retrieved nationality values\n- the trajectory shows explicit evidence gathering before conclusion",
+                "type: success\nquery_shape: binary_comparison, single_attribute_verification\nrequires_intermediate_facts: True\nambiguity_present: True\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two distinct entities\n- use when answering requires first retrieving separate facts about different subjects\n- use when verifying attribute consistency is needed before final comparison\n- use when the question asks about similarity or difference between two items\nkey_steps:\n- Clarify the target attribute needed for comparison\n- Separately retrieve the required attribute for each entity\n- Verify the retrieved information matches the requested attribute\n- Compare the gathered values to form the final answer\nsupporting_observations:\n- the agent searched for each person's nationality separately before comparing\n- the agent verified that both retrieved values referred to nationality rather than birthplace\n- the final answer directly compared the two separately retrieved nationality values\n- the trajectory shows explicit collection of both needed facts before answering"
+            ],
+            "representatives": [
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "fact_lookup",
+                            "comparison"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent retrieved each person's nationality directly before making a comparison",
+                        "the final answer was based on comparing two separately fetched facts",
+                        "the judge noted that the agent retrieved the exact attribute before comparison"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing an attribute between two separate entities",
+                        "use when answering depends on first fetching a specific fact for each entity",
+                        "use when the question asks if two things share the same property or value"
+                    ],
+                    "key_steps": [
+                        "Parse the query to identify the entities to compare and the attribute for comparison",
+                        "Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches",
+                        "Compare the retrieved factual values only after both facts are obtained",
+                        "Formulate the final answer based solely on the comparison result"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "single_attribute"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent broke the comparison into separate nationality queries for each person",
+                        "both searches returned the needed factual attributes before answering",
+                        "the final answer directly compared the two retrieved nationality values",
+                        "the trajectory shows explicit evidence gathering before conclusion"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task asks whether two entities share the same attribute",
+                        "use when the query requires comparing a specific property between two items",
+                        "use when the answer depends on retrieving separate facts for each entity",
+                        "use when the question is structured as 'Were X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "Decompose a comparative query into separate attribute inquiries for each entity",
+                        "Retrieve relevant facts for each entity independently using targeted searches",
+                        "Compare the gathered attributes after completing all necessary fact retrievals",
+                        "Formulate the final answer based solely on the comparison of retrieved evidence"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_entity",
+                            "attribute_match"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent collected both nationalities before making any conclusion",
+                        "the agent performed two separate searches to gather individual facts",
+                        "the final answer was based on comparing two separately retrieved values",
+                        "the success notes explicitly mention 'collected both values before comparison'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two separate entities",
+                        "use when answering requires gathering multiple distinct facts before reasoning",
+                        "use when the query asks about relationship or similarity between two items",
+                        "use when the question format is 'Are X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "decompose the comparative question into separate factual sub-queries",
+                        "retrieve the required facts for each entity independently",
+                        "synthesize the separate facts to form a conclusive answer"
+                    ]
+                }
+            ],
+            "representative_texts": [
+                "type: success\nquery_shape: fact_lookup, comparison\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing an attribute between two separate entities\n- use when answering depends on first fetching a specific fact for each entity\n- use when the question asks if two things share the same property or value\nkey_steps:\n- Parse the query to identify the entities to compare and the attribute for comparison\n- Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches\n- Compare the retrieved factual values only after both facts are obtained\n- Formulate the final answer based solely on the comparison result\nsupporting_observations:\n- the agent retrieved each person's nationality directly before making a comparison\n- the final answer was based on comparing two separately fetched facts\n- the judge noted that the agent retrieved the exact attribute before comparison",
+                "type: success\nquery_shape: comparison, single_attribute\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task asks whether two entities share the same attribute\n- use when the query requires comparing a specific property between two items\n- use when the answer depends on retrieving separate facts for each entity\n- use when the question is structured as 'Were X and Y the same Z?'\nkey_steps:\n- Decompose a comparative query into separate attribute inquiries for each entity\n- Retrieve relevant facts for each entity independently using targeted searches\n- Compare the gathered attributes after completing all necessary fact retrievals\n- Formulate the final answer based solely on the comparison of retrieved evidence\nsupporting_observations:\n- the agent broke the comparison into separate nationality queries for each person\n- both searches returned the needed factual attributes before answering\n- the final answer directly compared the two retrieved nationality values\n- the trajectory shows explicit evidence gathering before conclusion",
+                "type: success\nquery_shape: comparison, multi_entity, attribute_match\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two separate entities\n- use when answering requires gathering multiple distinct facts before reasoning\n- use when the query asks about relationship or similarity between two items\n- use when the question format is 'Are X and Y the same Z?'\nkey_steps:\n- decompose the comparative question into separate factual sub-queries\n- retrieve the required facts for each entity independently\n- synthesize the separate facts to form a conclusive answer\nsupporting_observations:\n- the agent collected both nationalities before making any conclusion\n- the agent performed two separate searches to gather individual facts\n- the final answer was based on comparing two separately retrieved values\n- the success notes explicitly mention 'collected both values before comparison'"
+            ],
+            "size": 5,
+            "avg_similarity": 0.9724,
+            "nonempty_ratio": 1.0,
+            "unique_text_ratio": 1.0,
+            "avg_text_length": 147.8,
+            "is_mature": true,
+            "mature_reasons": [
+                "size>=3",
+                "avg_similarity>=0.72",
+                "nonempty_ratio>=0.65",
+                "unique_text_ratio>=0.35",
+                "avg_text_length>=12.0"
+            ]
+        }
+    ],
+    "failure_clusters": [
+        {
+            "cluster_id": "failure_cluster_0001",
+            "type": "failure",
+            "items": [
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop",
+                            "attribute_verification"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for birthplace instead of nationality",
+                        "the judge artifact states that birthplace was used as a proxy for nationality",
+                        "the final answer was 'Yes' while gold answer was 'No'",
+                        "the thought step explicitly states 'birthplace might be enough'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected the wrong attribute type"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute (nationality) must be identified and confirmed as the required comparison attribute before any substitution or proxy use",
+                        "the relationship between the proxy attribute (e.g., birthplace) and the target attribute (nationality) must be validated for both entities — not assumed identical across all cases",
+                        "a check must be performed on whether nationality and birthplace are equivalent for each specific person, or if additional facts are needed to infer nationality"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute birthplace for nationality without verifying that birthplace reliably indicates nationality in the given context",
+                        "do not assume two persons share nationality just because their birthplaces match; nationality can differ even with the same birthplace (e.g., dual citizenship, naturalization, historical borders)",
+                        "do not skip verifying the requested attribute directly when available tools (search) can retrieve nationality facts directly"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'",
+                        "the final answer states 'same nationality because they were born in the same country'",
+                        "outcome notes indicate 'compared birthplace instead of nationality'",
+                        "judge artifact states 'confused birthplace with nationality'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected the wrong attribute (birthplace instead of nationality)",
+                        "used birthplace as a proxy for nationality without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')",
+                        "before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute",
+                        "both facts about the same well-defined attribute must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute",
+                        "do not assume two different attributes imply equivalence without verifying definitions or explicit evidence",
+                        "stop and disambiguate if the retrieved facts do not match the query's attribute name exactly"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'",
+                        "final answer states 'same nationality because their birthplaces align'",
+                        "judge artifacts note 'repeated birthplace proxy failure'",
+                        "gold answer is 'No' but final answer is 'Yes'",
+                        "outcome notes mention 'repeated unsafe attribute substitution'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected wrong attribute (birthplace instead of nationality)",
+                        "assumed birthplace alignment implies nationality alignment without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context",
+                        "the nationality of both entities must be retrieved or verified directly before concluding sameness",
+                        "any potential mismatch between birthplace and nationality must be ruled out"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case",
+                        "do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed",
+                        "do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "trajectory shows search for 'nationality of Person K' only",
+                        "final answer given after single search, without searching for Person L",
+                        "outcome notes state 'answered before collecting both values'",
+                        "judge artifact root cause: 'compared before collecting the second entity's attribute'",
+                        "gold answer is 'No' while final answer was 'Yes'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected only one entity's attribute instead of both",
+                        "compared/completed reasoning with incomplete evidence",
+                        "jumped to conclusion after partial information"
+                    ],
+                    "missing_preconditions": [
+                        "both target entities' attribute values must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when only one entity's attribute has been retrieved; wait until both facts are confirmed"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "attribute_match_check"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'",
+                        "the final answer states 'born in the same country' to infer same nationality",
+                        "the outcome notes say 'mixed exact attribute with proxy attribute'",
+                        "the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected inconsistent attribute types (nationality vs. birthplace)",
+                        "used birthplace as a proxy for nationality without verification",
+                        "compared attributes that were not directly aligned"
+                    ],
+                    "missing_preconditions": [
+                        "both facts must be collected using the exact same target attribute before comparison",
+                        "each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)",
+                        "attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when collecting facts using different attribute types for comparison",
+                        "do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence",
+                        "do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison"
+                    ]
+                }
+            ],
+            "texts": [
+                "type: failure\nquery_shape: comparison, multi_hop, attribute_verification\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected the wrong attribute type\nmissing_preconditions:\n- the exact target attribute (nationality) must be identified and confirmed as the required comparison attribute before any substitution or proxy use\n- the relationship between the proxy attribute (e.g., birthplace) and the target attribute (nationality) must be validated for both entities — not assumed identical across all cases\n- a check must be performed on whether nationality and birthplace are equivalent for each specific person, or if additional facts are needed to infer nationality\nwhen_to_use_violation:\n- do not substitute birthplace for nationality without verifying that birthplace reliably indicates nationality in the given context\n- do not assume two persons share nationality just because their birthplaces match; nationality can differ even with the same birthplace (e.g., dual citizenship, naturalization, historical borders)\n- do not skip verifying the requested attribute directly when available tools (search) can retrieve nationality facts directly\nsupporting_observations:\n- the trajectory searched for birthplace instead of nationality\n- the judge artifact states that birthplace was used as a proxy for nationality\n- the final answer was 'Yes' while gold answer was 'No'\n- the thought step explicitly states 'birthplace might be enough'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- collected the wrong attribute (birthplace instead of nationality)\n- used birthplace as a proxy for nationality without verification\nmissing_preconditions:\n- the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')\n- before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute\n- both facts about the same well-defined attribute must be collected before comparison\nwhen_to_use_violation:\n- do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute\n- do not assume two different attributes imply equivalence without verifying definitions or explicit evidence\n- stop and disambiguate if the retrieved facts do not match the query's attribute name exactly\nsupporting_observations:\n- the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'\n- the final answer states 'same nationality because they were born in the same country'\n- outcome notes indicate 'compared birthplace instead of nationality'\n- judge artifact states 'confused birthplace with nationality'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected wrong attribute (birthplace instead of nationality)\n- assumed birthplace alignment implies nationality alignment without verification\nmissing_preconditions:\n- the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context\n- the nationality of both entities must be retrieved or verified directly before concluding sameness\n- any potential mismatch between birthplace and nationality must be ruled out\nwhen_to_use_violation:\n- do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case\n- do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed\n- do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable\nsupporting_observations:\n- trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'\n- final answer states 'same nationality because their birthplaces align'\n- judge artifacts note 'repeated birthplace proxy failure'\n- gold answer is 'No' but final answer is 'Yes'\n- outcome notes mention 'repeated unsafe attribute substitution'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected only one entity's attribute instead of both\n- compared/completed reasoning with incomplete evidence\n- jumped to conclusion after partial information\nmissing_preconditions:\n- both target entities' attribute values must be collected before comparison\nwhen_to_use_violation:\n- do not use this strategy when only one entity's attribute has been retrieved; wait until both facts are confirmed\nsupporting_observations:\n- trajectory shows search for 'nationality of Person K' only\n- final answer given after single search, without searching for Person L\n- outcome notes state 'answered before collecting both values'\n- judge artifact root cause: 'compared before collecting the second entity's attribute'\n- gold answer is 'No' while final answer was 'Yes'",
+                "type: failure\nquery_shape: binary_comparison, attribute_match_check\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected inconsistent attribute types (nationality vs. birthplace)\n- used birthplace as a proxy for nationality without verification\n- compared attributes that were not directly aligned\nmissing_preconditions:\n- both facts must be collected using the exact same target attribute before comparison\n- each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)\n- attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'\nwhen_to_use_violation:\n- do not use this strategy when collecting facts using different attribute types for comparison\n- do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence\n- do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison\nsupporting_observations:\n- the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'\n- the final answer states 'born in the same country' to infer same nationality\n- the outcome notes say 'mixed exact attribute with proxy attribute'\n- the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+            ],
+            "representatives": [
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "attribute_match_check"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'",
+                        "the final answer states 'born in the same country' to infer same nationality",
+                        "the outcome notes say 'mixed exact attribute with proxy attribute'",
+                        "the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected inconsistent attribute types (nationality vs. birthplace)",
+                        "used birthplace as a proxy for nationality without verification",
+                        "compared attributes that were not directly aligned"
+                    ],
+                    "missing_preconditions": [
+                        "both facts must be collected using the exact same target attribute before comparison",
+                        "each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)",
+                        "attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when collecting facts using different attribute types for comparison",
+                        "do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence",
+                        "do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'",
+                        "final answer states 'same nationality because their birthplaces align'",
+                        "judge artifacts note 'repeated birthplace proxy failure'",
+                        "gold answer is 'No' but final answer is 'Yes'",
+                        "outcome notes mention 'repeated unsafe attribute substitution'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected wrong attribute (birthplace instead of nationality)",
+                        "assumed birthplace alignment implies nationality alignment without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context",
+                        "the nationality of both entities must be retrieved or verified directly before concluding sameness",
+                        "any potential mismatch between birthplace and nationality must be ruled out"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case",
+                        "do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed",
+                        "do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'",
+                        "the final answer states 'same nationality because they were born in the same country'",
+                        "outcome notes indicate 'compared birthplace instead of nationality'",
+                        "judge artifact states 'confused birthplace with nationality'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected the wrong attribute (birthplace instead of nationality)",
+                        "used birthplace as a proxy for nationality without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')",
+                        "before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute",
+                        "both facts about the same well-defined attribute must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute",
+                        "do not assume two different attributes imply equivalence without verifying definitions or explicit evidence",
+                        "stop and disambiguate if the retrieved facts do not match the query's attribute name exactly"
+                    ]
+                }
+            ],
+            "representative_texts": [
+                "type: failure\nquery_shape: binary_comparison, attribute_match_check\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected inconsistent attribute types (nationality vs. birthplace)\n- used birthplace as a proxy for nationality without verification\n- compared attributes that were not directly aligned\nmissing_preconditions:\n- both facts must be collected using the exact same target attribute before comparison\n- each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)\n- attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'\nwhen_to_use_violation:\n- do not use this strategy when collecting facts using different attribute types for comparison\n- do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence\n- do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison\nsupporting_observations:\n- the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'\n- the final answer states 'born in the same country' to infer same nationality\n- the outcome notes say 'mixed exact attribute with proxy attribute'\n- the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected wrong attribute (birthplace instead of nationality)\n- assumed birthplace alignment implies nationality alignment without verification\nmissing_preconditions:\n- the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context\n- the nationality of both entities must be retrieved or verified directly before concluding sameness\n- any potential mismatch between birthplace and nationality must be ruled out\nwhen_to_use_violation:\n- do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case\n- do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed\n- do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable\nsupporting_observations:\n- trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'\n- final answer states 'same nationality because their birthplaces align'\n- judge artifacts note 'repeated birthplace proxy failure'\n- gold answer is 'No' but final answer is 'Yes'\n- outcome notes mention 'repeated unsafe attribute substitution'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- collected the wrong attribute (birthplace instead of nationality)\n- used birthplace as a proxy for nationality without verification\nmissing_preconditions:\n- the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')\n- before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute\n- both facts about the same well-defined attribute must be collected before comparison\nwhen_to_use_violation:\n- do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute\n- do not assume two different attributes imply equivalence without verifying definitions or explicit evidence\n- stop and disambiguate if the retrieved facts do not match the query's attribute name exactly\nsupporting_observations:\n- the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'\n- the final answer states 'same nationality because they were born in the same country'\n- outcome notes indicate 'compared birthplace instead of nationality'\n- judge artifact states 'confused birthplace with nationality'"
+            ],
+            "size": 5,
+            "avg_similarity": 0.9542,
+            "nonempty_ratio": 1.0,
+            "unique_text_ratio": 1.0,
+            "avg_text_length": 183.2,
+            "is_mature": true,
+            "mature_reasons": [
+                "size>=3",
+                "avg_similarity>=0.72",
+                "nonempty_ratio>=0.65",
+                "unique_text_ratio>=0.35",
+                "avg_text_length>=12.0"
+            ]
+        }
+    ],
+    "mature_success_clusters": [
+        {
+            "cluster_id": "success_cluster_0001",
+            "type": "success",
+            "items": [
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "fact_lookup",
+                            "comparison"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent retrieved each person's nationality directly before making a comparison",
+                        "the final answer was based on comparing two separately fetched facts",
+                        "the judge noted that the agent retrieved the exact attribute before comparison"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing an attribute between two separate entities",
+                        "use when answering depends on first fetching a specific fact for each entity",
+                        "use when the question asks if two things share the same property or value"
+                    ],
+                    "key_steps": [
+                        "Parse the query to identify the entities to compare and the attribute for comparison",
+                        "Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches",
+                        "Compare the retrieved factual values only after both facts are obtained",
+                        "Formulate the final answer based solely on the comparison result"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "explicit_attribute_retrieval"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent first identified that the target attribute was 'citizenship' before searching",
+                        "the agent searched separately for each person's citizenship attribute",
+                        "the final answer was based on comparing the two separately retrieved values",
+                        "the judge noted the approach used 'exact attribute retrieval and compared final values'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes between two entities",
+                        "use when you need to verify whether two entities share the same property value",
+                        "use when the query involves checking equivalence of a specific attribute across multiple subjects",
+                        "use when you must retrieve the same type of information for different entities before comparison"
+                    ],
+                    "key_steps": [
+                        "Identify the target attribute for comparison from the query",
+                        "Perform separate fact retrievals for each entity concerning that attribute",
+                        "Compare the retrieved values to determine the answer",
+                        "Provide a final answer only after completing the evidence collection"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_entity",
+                            "attribute_match"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent collected both nationalities before making any conclusion",
+                        "the agent performed two separate searches to gather individual facts",
+                        "the final answer was based on comparing two separately retrieved values",
+                        "the success notes explicitly mention 'collected both values before comparison'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two separate entities",
+                        "use when answering requires gathering multiple distinct facts before reasoning",
+                        "use when the query asks about relationship or similarity between two items",
+                        "use when the question format is 'Are X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "decompose the comparative question into separate factual sub-queries",
+                        "retrieve the required facts for each entity independently",
+                        "synthesize the separate facts to form a conclusive answer"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "single_attribute"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent broke the comparison into separate nationality queries for each person",
+                        "both searches returned the needed factual attributes before answering",
+                        "the final answer directly compared the two retrieved nationality values",
+                        "the trajectory shows explicit evidence gathering before conclusion"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task asks whether two entities share the same attribute",
+                        "use when the query requires comparing a specific property between two items",
+                        "use when the answer depends on retrieving separate facts for each entity",
+                        "use when the question is structured as 'Were X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "Decompose a comparative query into separate attribute inquiries for each entity",
+                        "Retrieve relevant facts for each entity independently using targeted searches",
+                        "Compare the gathered attributes after completing all necessary fact retrievals",
+                        "Formulate the final answer based solely on the comparison of retrieved evidence"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "single_attribute_verification"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the agent searched for each person's nationality separately before comparing",
+                        "the agent verified that both retrieved values referred to nationality rather than birthplace",
+                        "the final answer directly compared the two separately retrieved nationality values",
+                        "the trajectory shows explicit collection of both needed facts before answering"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two distinct entities",
+                        "use when answering requires first retrieving separate facts about different subjects",
+                        "use when verifying attribute consistency is needed before final comparison",
+                        "use when the question asks about similarity or difference between two items"
+                    ],
+                    "key_steps": [
+                        "Clarify the target attribute needed for comparison",
+                        "Separately retrieve the required attribute for each entity",
+                        "Verify the retrieved information matches the requested attribute",
+                        "Compare the gathered values to form the final answer"
+                    ]
+                }
+            ],
+            "texts": [
+                "type: success\nquery_shape: fact_lookup, comparison\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing an attribute between two separate entities\n- use when answering depends on first fetching a specific fact for each entity\n- use when the question asks if two things share the same property or value\nkey_steps:\n- Parse the query to identify the entities to compare and the attribute for comparison\n- Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches\n- Compare the retrieved factual values only after both facts are obtained\n- Formulate the final answer based solely on the comparison result\nsupporting_observations:\n- the agent retrieved each person's nationality directly before making a comparison\n- the final answer was based on comparing two separately fetched facts\n- the judge noted that the agent retrieved the exact attribute before comparison",
+                "type: success\nquery_shape: comparison, explicit_attribute_retrieval\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes between two entities\n- use when you need to verify whether two entities share the same property value\n- use when the query involves checking equivalence of a specific attribute across multiple subjects\n- use when you must retrieve the same type of information for different entities before comparison\nkey_steps:\n- Identify the target attribute for comparison from the query\n- Perform separate fact retrievals for each entity concerning that attribute\n- Compare the retrieved values to determine the answer\n- Provide a final answer only after completing the evidence collection\nsupporting_observations:\n- the agent first identified that the target attribute was 'citizenship' before searching\n- the agent searched separately for each person's citizenship attribute\n- the final answer was based on comparing the two separately retrieved values\n- the judge noted the approach used 'exact attribute retrieval and compared final values'",
+                "type: success\nquery_shape: comparison, multi_entity, attribute_match\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two separate entities\n- use when answering requires gathering multiple distinct facts before reasoning\n- use when the query asks about relationship or similarity between two items\n- use when the question format is 'Are X and Y the same Z?'\nkey_steps:\n- decompose the comparative question into separate factual sub-queries\n- retrieve the required facts for each entity independently\n- synthesize the separate facts to form a conclusive answer\nsupporting_observations:\n- the agent collected both nationalities before making any conclusion\n- the agent performed two separate searches to gather individual facts\n- the final answer was based on comparing two separately retrieved values\n- the success notes explicitly mention 'collected both values before comparison'",
+                "type: success\nquery_shape: comparison, single_attribute\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task asks whether two entities share the same attribute\n- use when the query requires comparing a specific property between two items\n- use when the answer depends on retrieving separate facts for each entity\n- use when the question is structured as 'Were X and Y the same Z?'\nkey_steps:\n- Decompose a comparative query into separate attribute inquiries for each entity\n- Retrieve relevant facts for each entity independently using targeted searches\n- Compare the gathered attributes after completing all necessary fact retrievals\n- Formulate the final answer based solely on the comparison of retrieved evidence\nsupporting_observations:\n- the agent broke the comparison into separate nationality queries for each person\n- both searches returned the needed factual attributes before answering\n- the final answer directly compared the two retrieved nationality values\n- the trajectory shows explicit evidence gathering before conclusion",
+                "type: success\nquery_shape: binary_comparison, single_attribute_verification\nrequires_intermediate_facts: True\nambiguity_present: True\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two distinct entities\n- use when answering requires first retrieving separate facts about different subjects\n- use when verifying attribute consistency is needed before final comparison\n- use when the question asks about similarity or difference between two items\nkey_steps:\n- Clarify the target attribute needed for comparison\n- Separately retrieve the required attribute for each entity\n- Verify the retrieved information matches the requested attribute\n- Compare the gathered values to form the final answer\nsupporting_observations:\n- the agent searched for each person's nationality separately before comparing\n- the agent verified that both retrieved values referred to nationality rather than birthplace\n- the final answer directly compared the two separately retrieved nationality values\n- the trajectory shows explicit collection of both needed facts before answering"
+            ],
+            "representatives": [
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "fact_lookup",
+                            "comparison"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent retrieved each person's nationality directly before making a comparison",
+                        "the final answer was based on comparing two separately fetched facts",
+                        "the judge noted that the agent retrieved the exact attribute before comparison"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing an attribute between two separate entities",
+                        "use when answering depends on first fetching a specific fact for each entity",
+                        "use when the question asks if two things share the same property or value"
+                    ],
+                    "key_steps": [
+                        "Parse the query to identify the entities to compare and the attribute for comparison",
+                        "Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches",
+                        "Compare the retrieved factual values only after both facts are obtained",
+                        "Formulate the final answer based solely on the comparison result"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "single_attribute"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent broke the comparison into separate nationality queries for each person",
+                        "both searches returned the needed factual attributes before answering",
+                        "the final answer directly compared the two retrieved nationality values",
+                        "the trajectory shows explicit evidence gathering before conclusion"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task asks whether two entities share the same attribute",
+                        "use when the query requires comparing a specific property between two items",
+                        "use when the answer depends on retrieving separate facts for each entity",
+                        "use when the question is structured as 'Were X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "Decompose a comparative query into separate attribute inquiries for each entity",
+                        "Retrieve relevant facts for each entity independently using targeted searches",
+                        "Compare the gathered attributes after completing all necessary fact retrievals",
+                        "Formulate the final answer based solely on the comparison of retrieved evidence"
+                    ]
+                },
+                {
+                    "type": "success",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_entity",
+                            "attribute_match"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the agent collected both nationalities before making any conclusion",
+                        "the agent performed two separate searches to gather individual facts",
+                        "the final answer was based on comparing two separately retrieved values",
+                        "the success notes explicitly mention 'collected both values before comparison'"
+                    ],
+                    "when_to_use_cues": [
+                        "use when the task requires comparing attributes of two separate entities",
+                        "use when answering requires gathering multiple distinct facts before reasoning",
+                        "use when the query asks about relationship or similarity between two items",
+                        "use when the question format is 'Are X and Y the same Z?'"
+                    ],
+                    "key_steps": [
+                        "decompose the comparative question into separate factual sub-queries",
+                        "retrieve the required facts for each entity independently",
+                        "synthesize the separate facts to form a conclusive answer"
+                    ]
+                }
+            ],
+            "representative_texts": [
+                "type: success\nquery_shape: fact_lookup, comparison\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing an attribute between two separate entities\n- use when answering depends on first fetching a specific fact for each entity\n- use when the question asks if two things share the same property or value\nkey_steps:\n- Parse the query to identify the entities to compare and the attribute for comparison\n- Retrieve the required attribute (e.g., nationality) for each entity separately using targeted searches\n- Compare the retrieved factual values only after both facts are obtained\n- Formulate the final answer based solely on the comparison result\nsupporting_observations:\n- the agent retrieved each person's nationality directly before making a comparison\n- the final answer was based on comparing two separately fetched facts\n- the judge noted that the agent retrieved the exact attribute before comparison",
+                "type: success\nquery_shape: comparison, single_attribute\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task asks whether two entities share the same attribute\n- use when the query requires comparing a specific property between two items\n- use when the answer depends on retrieving separate facts for each entity\n- use when the question is structured as 'Were X and Y the same Z?'\nkey_steps:\n- Decompose a comparative query into separate attribute inquiries for each entity\n- Retrieve relevant facts for each entity independently using targeted searches\n- Compare the gathered attributes after completing all necessary fact retrievals\n- Formulate the final answer based solely on the comparison of retrieved evidence\nsupporting_observations:\n- the agent broke the comparison into separate nationality queries for each person\n- both searches returned the needed factual attributes before answering\n- the final answer directly compared the two retrieved nationality values\n- the trajectory shows explicit evidence gathering before conclusion",
+                "type: success\nquery_shape: comparison, multi_entity, attribute_match\nrequires_intermediate_facts: True\nambiguity_present: False\nwhen_to_use_cues:\n- use when the task requires comparing attributes of two separate entities\n- use when answering requires gathering multiple distinct facts before reasoning\n- use when the query asks about relationship or similarity between two items\n- use when the question format is 'Are X and Y the same Z?'\nkey_steps:\n- decompose the comparative question into separate factual sub-queries\n- retrieve the required facts for each entity independently\n- synthesize the separate facts to form a conclusive answer\nsupporting_observations:\n- the agent collected both nationalities before making any conclusion\n- the agent performed two separate searches to gather individual facts\n- the final answer was based on comparing two separately retrieved values\n- the success notes explicitly mention 'collected both values before comparison'"
+            ],
+            "size": 5,
+            "avg_similarity": 0.9724,
+            "nonempty_ratio": 1.0,
+            "unique_text_ratio": 1.0,
+            "avg_text_length": 147.8,
+            "is_mature": true,
+            "mature_reasons": [
+                "size>=3",
+                "avg_similarity>=0.72",
+                "nonempty_ratio>=0.65",
+                "unique_text_ratio>=0.35",
+                "avg_text_length>=12.0"
+            ]
+        }
+    ],
+    "mature_failure_clusters": [
+        {
+            "cluster_id": "failure_cluster_0001",
+            "type": "failure",
+            "items": [
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop",
+                            "attribute_verification"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for birthplace instead of nationality",
+                        "the judge artifact states that birthplace was used as a proxy for nationality",
+                        "the final answer was 'Yes' while gold answer was 'No'",
+                        "the thought step explicitly states 'birthplace might be enough'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected the wrong attribute type"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute (nationality) must be identified and confirmed as the required comparison attribute before any substitution or proxy use",
+                        "the relationship between the proxy attribute (e.g., birthplace) and the target attribute (nationality) must be validated for both entities — not assumed identical across all cases",
+                        "a check must be performed on whether nationality and birthplace are equivalent for each specific person, or if additional facts are needed to infer nationality"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute birthplace for nationality without verifying that birthplace reliably indicates nationality in the given context",
+                        "do not assume two persons share nationality just because their birthplaces match; nationality can differ even with the same birthplace (e.g., dual citizenship, naturalization, historical borders)",
+                        "do not skip verifying the requested attribute directly when available tools (search) can retrieve nationality facts directly"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'",
+                        "the final answer states 'same nationality because they were born in the same country'",
+                        "outcome notes indicate 'compared birthplace instead of nationality'",
+                        "judge artifact states 'confused birthplace with nationality'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected the wrong attribute (birthplace instead of nationality)",
+                        "used birthplace as a proxy for nationality without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')",
+                        "before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute",
+                        "both facts about the same well-defined attribute must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute",
+                        "do not assume two different attributes imply equivalence without verifying definitions or explicit evidence",
+                        "stop and disambiguate if the retrieved facts do not match the query's attribute name exactly"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'",
+                        "final answer states 'same nationality because their birthplaces align'",
+                        "judge artifacts note 'repeated birthplace proxy failure'",
+                        "gold answer is 'No' but final answer is 'Yes'",
+                        "outcome notes mention 'repeated unsafe attribute substitution'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected wrong attribute (birthplace instead of nationality)",
+                        "assumed birthplace alignment implies nationality alignment without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context",
+                        "the nationality of both entities must be retrieved or verified directly before concluding sameness",
+                        "any potential mismatch between birthplace and nationality must be ruled out"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case",
+                        "do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed",
+                        "do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "trajectory shows search for 'nationality of Person K' only",
+                        "final answer given after single search, without searching for Person L",
+                        "outcome notes state 'answered before collecting both values'",
+                        "judge artifact root cause: 'compared before collecting the second entity's attribute'",
+                        "gold answer is 'No' while final answer was 'Yes'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected only one entity's attribute instead of both",
+                        "compared/completed reasoning with incomplete evidence",
+                        "jumped to conclusion after partial information"
+                    ],
+                    "missing_preconditions": [
+                        "both target entities' attribute values must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when only one entity's attribute has been retrieved; wait until both facts are confirmed"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "attribute_match_check"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'",
+                        "the final answer states 'born in the same country' to infer same nationality",
+                        "the outcome notes say 'mixed exact attribute with proxy attribute'",
+                        "the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected inconsistent attribute types (nationality vs. birthplace)",
+                        "used birthplace as a proxy for nationality without verification",
+                        "compared attributes that were not directly aligned"
+                    ],
+                    "missing_preconditions": [
+                        "both facts must be collected using the exact same target attribute before comparison",
+                        "each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)",
+                        "attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when collecting facts using different attribute types for comparison",
+                        "do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence",
+                        "do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison"
+                    ]
+                }
+            ],
+            "texts": [
+                "type: failure\nquery_shape: comparison, multi_hop, attribute_verification\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected the wrong attribute type\nmissing_preconditions:\n- the exact target attribute (nationality) must be identified and confirmed as the required comparison attribute before any substitution or proxy use\n- the relationship between the proxy attribute (e.g., birthplace) and the target attribute (nationality) must be validated for both entities — not assumed identical across all cases\n- a check must be performed on whether nationality and birthplace are equivalent for each specific person, or if additional facts are needed to infer nationality\nwhen_to_use_violation:\n- do not substitute birthplace for nationality without verifying that birthplace reliably indicates nationality in the given context\n- do not assume two persons share nationality just because their birthplaces match; nationality can differ even with the same birthplace (e.g., dual citizenship, naturalization, historical borders)\n- do not skip verifying the requested attribute directly when available tools (search) can retrieve nationality facts directly\nsupporting_observations:\n- the trajectory searched for birthplace instead of nationality\n- the judge artifact states that birthplace was used as a proxy for nationality\n- the final answer was 'Yes' while gold answer was 'No'\n- the thought step explicitly states 'birthplace might be enough'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- collected the wrong attribute (birthplace instead of nationality)\n- used birthplace as a proxy for nationality without verification\nmissing_preconditions:\n- the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')\n- before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute\n- both facts about the same well-defined attribute must be collected before comparison\nwhen_to_use_violation:\n- do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute\n- do not assume two different attributes imply equivalence without verifying definitions or explicit evidence\n- stop and disambiguate if the retrieved facts do not match the query's attribute name exactly\nsupporting_observations:\n- the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'\n- the final answer states 'same nationality because they were born in the same country'\n- outcome notes indicate 'compared birthplace instead of nationality'\n- judge artifact states 'confused birthplace with nationality'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected wrong attribute (birthplace instead of nationality)\n- assumed birthplace alignment implies nationality alignment without verification\nmissing_preconditions:\n- the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context\n- the nationality of both entities must be retrieved or verified directly before concluding sameness\n- any potential mismatch between birthplace and nationality must be ruled out\nwhen_to_use_violation:\n- do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case\n- do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed\n- do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable\nsupporting_observations:\n- trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'\n- final answer states 'same nationality because their birthplaces align'\n- judge artifacts note 'repeated birthplace proxy failure'\n- gold answer is 'No' but final answer is 'Yes'\n- outcome notes mention 'repeated unsafe attribute substitution'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected only one entity's attribute instead of both\n- compared/completed reasoning with incomplete evidence\n- jumped to conclusion after partial information\nmissing_preconditions:\n- both target entities' attribute values must be collected before comparison\nwhen_to_use_violation:\n- do not use this strategy when only one entity's attribute has been retrieved; wait until both facts are confirmed\nsupporting_observations:\n- trajectory shows search for 'nationality of Person K' only\n- final answer given after single search, without searching for Person L\n- outcome notes state 'answered before collecting both values'\n- judge artifact root cause: 'compared before collecting the second entity's attribute'\n- gold answer is 'No' while final answer was 'Yes'",
+                "type: failure\nquery_shape: binary_comparison, attribute_match_check\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected inconsistent attribute types (nationality vs. birthplace)\n- used birthplace as a proxy for nationality without verification\n- compared attributes that were not directly aligned\nmissing_preconditions:\n- both facts must be collected using the exact same target attribute before comparison\n- each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)\n- attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'\nwhen_to_use_violation:\n- do not use this strategy when collecting facts using different attribute types for comparison\n- do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence\n- do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison\nsupporting_observations:\n- the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'\n- the final answer states 'born in the same country' to infer same nationality\n- the outcome notes say 'mixed exact attribute with proxy attribute'\n- the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+            ],
+            "representatives": [
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "binary_comparison",
+                            "attribute_match_check"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": false
+                    },
+                    "supporting_observations": [
+                        "the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'",
+                        "the final answer states 'born in the same country' to infer same nationality",
+                        "the outcome notes say 'mixed exact attribute with proxy attribute'",
+                        "the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected inconsistent attribute types (nationality vs. birthplace)",
+                        "used birthplace as a proxy for nationality without verification",
+                        "compared attributes that were not directly aligned"
+                    ],
+                    "missing_preconditions": [
+                        "both facts must be collected using the exact same target attribute before comparison",
+                        "each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)",
+                        "attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this strategy when collecting facts using different attribute types for comparison",
+                        "do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence",
+                        "do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'",
+                        "final answer states 'same nationality because their birthplaces align'",
+                        "judge artifacts note 'repeated birthplace proxy failure'",
+                        "gold answer is 'No' but final answer is 'Yes'",
+                        "outcome notes mention 'repeated unsafe attribute substitution'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "used birthplace as a proxy for nationality",
+                        "collected wrong attribute (birthplace instead of nationality)",
+                        "assumed birthplace alignment implies nationality alignment without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context",
+                        "the nationality of both entities must be retrieved or verified directly before concluding sameness",
+                        "any potential mismatch between birthplace and nationality must be ruled out"
+                    ],
+                    "when_to_use_violation": [
+                        "do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case",
+                        "do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed",
+                        "do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable"
+                    ]
+                },
+                {
+                    "type": "failure",
+                    "situation_signature": {
+                        "query_shape": [
+                            "comparison",
+                            "multi_hop"
+                        ],
+                        "requires_intermediate_facts": true,
+                        "ambiguity_present": true
+                    },
+                    "supporting_observations": [
+                        "the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'",
+                        "the final answer states 'same nationality because they were born in the same country'",
+                        "outcome notes indicate 'compared birthplace instead of nationality'",
+                        "judge artifact states 'confused birthplace with nationality'"
+                    ],
+                    "failure_step": "evidence_collection",
+                    "observed_failures": [
+                        "collected the wrong attribute (birthplace instead of nationality)",
+                        "used birthplace as a proxy for nationality without verification"
+                    ],
+                    "missing_preconditions": [
+                        "the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')",
+                        "before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute",
+                        "both facts about the same well-defined attribute must be collected before comparison"
+                    ],
+                    "when_to_use_violation": [
+                        "do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute",
+                        "do not assume two different attributes imply equivalence without verifying definitions or explicit evidence",
+                        "stop and disambiguate if the retrieved facts do not match the query's attribute name exactly"
+                    ]
+                }
+            ],
+            "representative_texts": [
+                "type: failure\nquery_shape: binary_comparison, attribute_match_check\nrequires_intermediate_facts: True\nambiguity_present: False\nfailure_step: evidence_collection\nobserved_failures:\n- collected inconsistent attribute types (nationality vs. birthplace)\n- used birthplace as a proxy for nationality without verification\n- compared attributes that were not directly aligned\nmissing_preconditions:\n- both facts must be collected using the exact same target attribute before comparison\n- each entity's fact must be confirmed to directly answer the query's attribute (not a proxy or related attribute)\n- attribute disambiguation must be resolved before fact collection - ensure 'nationality' is not conflated with 'birthplace'\nwhen_to_use_violation:\n- do not use this strategy when collecting facts using different attribute types for comparison\n- do not treat proxy attributes (birthplace) as equivalent to the requested attribute (nationality) without explicit evidence of equivalence\n- do not assume attribute correspondence - always verify that collected facts correspond to the same queried attribute for both entities before comparison\nsupporting_observations:\n- the trajectory retrieved 'nationality of Person O' but 'birthplace of Person P'\n- the final answer states 'born in the same country' to infer same nationality\n- the outcome notes say 'mixed exact attribute with proxy attribute'\n- the judge artifact states 'inconsistent attribute collection; one side used nationality and the other used birthplace'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- used birthplace as a proxy for nationality\n- collected wrong attribute (birthplace instead of nationality)\n- assumed birthplace alignment implies nationality alignment without verification\nmissing_preconditions:\n- the queried attribute (nationality) must be explicitly confirmed to be equivalent to the proxy attribute (birthplace) for the specific entities and context\n- the nationality of both entities must be retrieved or verified directly before concluding sameness\n- any potential mismatch between birthplace and nationality must be ruled out\nwhen_to_use_violation:\n- do not substitute a proxy attribute (birthplace) for a target attribute (nationality) without explicit verification of equivalence in the specific case\n- do not assume two entities share nationality just because they share a proxy attribute, unless nationality equivalence is guaranteed\n- do not use proxy-based retrieval when the target attribute is directly retrievable or when the proxy relationship is unreliable\nsupporting_observations:\n- trajectory searches for 'birthplace of Person E' and 'birthplace of Person F'\n- final answer states 'same nationality because their birthplaces align'\n- judge artifacts note 'repeated birthplace proxy failure'\n- gold answer is 'No' but final answer is 'Yes'\n- outcome notes mention 'repeated unsafe attribute substitution'",
+                "type: failure\nquery_shape: comparison, multi_hop\nrequires_intermediate_facts: True\nambiguity_present: True\nfailure_step: evidence_collection\nobserved_failures:\n- collected the wrong attribute (birthplace instead of nationality)\n- used birthplace as a proxy for nationality without verification\nmissing_preconditions:\n- the exact target attribute ('nationality') must be defined and distinguished from related but different attributes (like 'birthplace', 'citizenship')\n- before retrieval, confirm that the attribute to retrieve is explicitly 'nationality', not a proxy attribute\n- both facts about the same well-defined attribute must be collected before comparison\nwhen_to_use_violation:\n- do not use this comparison strategy when only proxy information (e.g., birthplace) is retrieved instead of the requested attribute\n- do not assume two different attributes imply equivalence without verifying definitions or explicit evidence\n- stop and disambiguate if the retrieved facts do not match the query's attribute name exactly\nsupporting_observations:\n- the trajectory searched for 'birthplace of Person C' and 'birthplace of Person D'\n- the final answer states 'same nationality because they were born in the same country'\n- outcome notes indicate 'compared birthplace instead of nationality'\n- judge artifact states 'confused birthplace with nationality'"
+            ],
+            "size": 5,
+            "avg_similarity": 0.9542,
+            "nonempty_ratio": 1.0,
+            "unique_text_ratio": 1.0,
+            "avg_text_length": 183.2,
+            "is_mature": true,
+            "mature_reasons": [
+                "size>=3",
+                "avg_similarity>=0.72",
+                "nonempty_ratio>=0.65",
+                "unique_text_ratio>=0.35",
+                "avg_text_length>=12.0"
+            ]
+        }
+    ]
+}
